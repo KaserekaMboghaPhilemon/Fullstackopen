@@ -1,0 +1,41 @@
+%%{init: {
+  "theme": "base",
+  "themeVariables": {
+    "primaryColor": "#047857",       /* green for main nodes */
+    "primaryTextColor": "#ffffff",   /* white text */
+    "primaryBorderColor": "#065f46", /* darker green border */
+    "lineColor": "#f59e0b",          /* gold lines */
+    "secondaryColor": "#065f46",     /* dark green background for notes */
+    "tertiaryColor": "#d9f99d",      /* light green for highlights */
+    "fontSize": "22px"
+  }
+}}%%
+
+sequenceDiagram
+    participant U as 👤 USER
+    participant B as 🌐 BROWSER
+    participant S as 🖥️ SERVER
+
+    U->>B: Navigate to /spa
+    activate B
+    B->>S: GET /spa
+    activate S
+    S-->>B: HTML document
+    deactivate S
+
+    B->>S: GET /main.css
+    S-->>B: CSS file
+
+    B->>S: GET /spa.js
+    S-->>B: JavaScript file
+
+    Note right of B: JavaScript executes\ninside the browser
+
+    B->>S: GET /data.json
+    activate S
+    S-->>B: JSON notes data
+    deactivate S
+
+    Note right of B: Notes rendered dynamically\n(No page reload)
+
+    deactivate B

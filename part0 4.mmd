@@ -1,0 +1,21 @@
+sequenceDiagram
+    participant User
+    participant Browser
+    participant Server
+
+    User->>Browser: Types note into text field
+    User->>Browser: Clicks "Save" button
+
+    Browser->>Browser: Submit event triggered
+    Browser->>Browser: event.preventDefault()
+    Browser->>Browser: Create note object (content + date)
+    Browser->>Browser: Update local notes array
+    Browser->>Browser: Re-render notes list in DOM
+
+    Browser->>Server: POST /exampleapp/new_note\n(Content-Type: application/json)
+    activate Server
+    Note right of Server: Server parses JSON body\nStores new note in memory/database
+    Server-->>Browser: HTTP 201 Created
+    deactivate Server
+
+    Note right of Browser: No page reload\nUI already updated dynamically

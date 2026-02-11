@@ -1,0 +1,33 @@
+flowchart LR
+    %% Nodes with emojis
+    U[👤 User]:::user
+    F[💻 SPA Frontend]:::frontend
+    B[🖥️ Backend API]:::backend
+    D[🗄️ Database]:::database
+
+    Capture[✍️ Capture Input]:::action
+    POST[📤 Send POST Request]:::action
+    Update[✅ Update UI<br>Show New Note]:::action
+    Save[🔒 Validate & Save Note]:::action
+    DBSave[💾 Save to Database]:::action
+
+    %% User actions
+    U -->|1. Types Note| Capture
+    U -->|2. Clicks 'Save'| Capture
+
+    %% Frontend actions
+    Capture --> POST
+    POST --> B
+    B --> Save
+    Save --> DBSave
+    DBSave --> D
+    D --> B
+    B -->|4. Success Response| Update
+    Update --> U
+
+    %% Styles
+    classDef user fill:#f9f,stroke:#333,stroke-width:2px,color:#000,font-weight:bold;
+    classDef frontend fill:#8fd3f4,stroke:#333,stroke-width:2px,color:#000,font-weight:bold;
+    classDef backend fill:#f4b183,stroke:#333,stroke-width:2px,color:#000,font-weight:bold;
+    classDef database fill:#95d7a3,stroke:#333,stroke-width:2px,color:#000,font-weight:bold;
+    classDef action fill:#fff,stroke:#333,stroke-width:2px,color:#000,font-style:italic;
